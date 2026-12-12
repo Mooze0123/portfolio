@@ -208,6 +208,8 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .chess-diagram--forms .chess-piece-labels { margin-inline: 24.5% 23%; }
 .chess-diagram-help { display: none; color: #686863; font-size: 13px; line-height: 1.5; }
 .case-figure img { width: 100%; height: auto; object-fit: contain; }
+.case-figure--temp .case-figure-image { position: relative; }
+.temp-badge { position: absolute; top: 16px; left: 16px; z-index: 1; padding: 6px 10px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
 /* Trim the lower canvas to balance the two speaker detail columns. */
 .case-figure--speaker-controls img { aspect-ratio: 1600 / 949; object-fit: cover; object-position: 50% 0; }
 .case-figure--portrait { width: 100%; max-width: 640px; margin-inline: auto; }
