@@ -211,7 +211,8 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .case-figure img { width: 100%; height: auto; object-fit: contain; }
 .case-figure--temp .case-figure-image { position: relative; }
 .case-figure--sketch .case-figure-image { background: #f5f4f0; }
-.case-figure--sketch img { mix-blend-mode: multiply; }
+.case-figure--sketch .case-figure-image { padding: 40px 0; }
+.case-figure--sketch img { display: block; width: 62%; margin-inline: auto; mix-blend-mode: multiply; }
 .temp-badge { position: absolute; top: 16px; left: 16px; z-index: 1; padding: 6px 10px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
 /* Trim the lower canvas to balance the two speaker detail columns. */
 .case-figure--speaker-controls img { aspect-ratio: 1600 / 949; object-fit: cover; object-position: 50% 0; }
@@ -571,6 +572,8 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .placeholder-title { font-size: 19px; }
   .project-meta { gap: 16px; margin-bottom: 24px; }
   .project-meta dd { font-size: 14px; }
+  .case-figure--sketch .case-figure-image { padding: 44px 12px 12px; }
+  .case-figure--sketch img { width: 100%; }
   .toolkit { padding: 36px 0 40px; }
   .toolkit h3 { margin-bottom: 24px; font-size: 26px; }
   .toolkit-group { padding: 24px; }
