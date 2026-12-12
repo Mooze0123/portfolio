@@ -182,7 +182,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .case-gallery { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
 .case-gallery--single { grid-template-columns: 1fr; }
 .case-gallery--first-concept { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
-.case-gallery--exploded { grid-template-columns: minmax(0, 25fr) minmax(0, 62fr); }
+.case-gallery--exploded { grid-template-columns: minmax(0, 25fr) minmax(0, 60fr); }
 .case-figure--white img { mix-blend-mode: multiply; }
 .case-gallery-stack { display: grid; gap: 32px; min-width: 0; }
 .case-gallery--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
