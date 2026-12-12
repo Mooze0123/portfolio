@@ -380,9 +380,6 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .tool-use { color: #686863; font-size: 14px; line-height: 1.4; letter-spacing: -.01em; }
 
 /* Project overview groups */
-.work-group-heading { margin: 104px 0 40px; padding-top: 48px; border-top: 1px solid var(--line); }
-.work-group-heading h2 { font-size: clamp(32px, 3.2vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -.05em; }
-.work-group-heading p { max-width: 680px; margin-top: 14px; color: var(--muted); font-size: 18px; line-height: 1.55; letter-spacing: -.02em; }
 
 /* Placeholders for sketches and renders still to be made */
 .case-placeholder { min-width: 0; }
@@ -567,8 +564,6 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .making-grid { gap: 20px 12px; }
   .making-tile--sketch .making-image img { padding: 10px; }
   .making-tile figcaption { font-size: 12px; }
-  .work-group-heading { margin-top: 72px; padding-top: 36px; }
-  .work-group-heading p { font-size: 16px; }
   .placeholder-box { min-height: 0; padding: 22px; }
   .placeholder-title { font-size: 19px; }
   .project-meta { gap: 16px; margin-bottom: 24px; }
