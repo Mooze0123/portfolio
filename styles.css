@@ -330,6 +330,54 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 }
 .db-next-development p { max-width: 740px; color: var(--muted); font-size: 16px; line-height: 1.65; }
 
+/* Homepage hero with product photo */
+.hero--image { min-height: 0; padding: 176px 32px 0; }
+.hero--image h1 { max-width: 1100px; font-size: clamp(48px, 4.6vw, 76px); line-height: 1.1; }
+.hero--image p { max-width: 800px; margin: 28px auto 26px; }
+.hero-media { width: min(var(--width), 77.4%); margin: 64px auto 0; text-align: left; }
+.hero-media > a { display: block; overflow: hidden; border-radius: 12px; background: #f0f0ee; }
+.hero-media img { aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 58%; transition: transform .5s ease; }
+.hero-media > a:hover img { transform: scale(1.015); }
+.hero-media figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: #686863; font-size: 13px; line-height: 1.5; }
+.hero--image + .selected-work { padding-top: 112px; }
+.project-facts { display: flex; flex-wrap: wrap; gap: 6px 0; margin: -4px 0 24px; padding: 0; list-style: none; color: #686863; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; }
+.project-facts li:not(:last-child)::after { margin: 0 10px; color: #b4b4ae; content: '·'; }
+
+/* Sketches and making grid */
+.making { padding: 0 0 112px; }
+.making-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 64px; align-items: end; margin-bottom: 40px; }
+.making-intro > p { max-width: 560px; color: var(--muted); font-size: 18px; line-height: 1.55; letter-spacing: -.02em; }
+.making-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; }
+.making-tile { display: block; min-width: 0; }
+.project-image--white { border: 1px solid var(--line); background: #fff; }
+.making-image { overflow: hidden; aspect-ratio: 1; border-radius: 12px; background: #f0f0ee; }
+.making-image img { height: 100%; object-fit: cover; transition: transform .5s ease; }
+.making-tile--sketch .making-image { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.making-tile--sketch .making-image img { padding: 18px; object-fit: contain; }
+.making-tile:hover img { transform: scale(1.03); }
+.making-tile figcaption { margin-top: 10px; color: #686863; font-size: 13px; line-height: 1.5; transition: color .18s; }
+.making-tile:hover figcaption { color: var(--ink); }
+
+/* About: Hydrofic link and tools */
+.about-fact .text-link { display: inline-block; margin-top: 16px; }
+.tool-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.tool-list li { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.3; }
+
+/* Project overview groups */
+.work-group-heading { margin: 104px 0 40px; padding-top: 48px; border-top: 1px solid var(--line); }
+.work-group-heading h2 { font-size: clamp(32px, 3.2vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -.05em; }
+.work-group-heading p { max-width: 680px; margin-top: 14px; color: var(--muted); font-size: 18px; line-height: 1.55; letter-spacing: -.02em; }
+
+/* Placeholders for sketches and renders still to be made */
+.case-placeholder { min-width: 0; }
+.placeholder-box { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 340px; padding: clamp(22px, 3vw, 36px); border: 2px dashed #c4c4bc; border-radius: 12px; background: repeating-linear-gradient(135deg, #fafaf8 0 14px, #f3f3ef 14px 28px); }
+.placeholder-badge { align-self: flex-start; padding: 5px 11px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.placeholder-badge--render { background: var(--ink); color: #fff; }
+.placeholder-title { color: var(--ink); font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.placeholder-box ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.placeholder-box li + li { margin-top: 4px; }
+.placeholder-spec { padding-top: 12px; border-top: 1px solid #deded8; color: #686863; font-size: 13px; line-height: 1.5; }
+
 @media (min-width: 1800px) { .hero { min-height: 820px; padding-top: 260px; } }
 @media (max-width: 1100px) {
   .page-width { width: calc(100% - 64px); }
@@ -483,6 +531,29 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .hydro-accessories figcaption { font-size: 12px; }
   .hydro-manual { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; padding: 24px; }
   .hydro-manual .case-figure-image { max-width: 260px; }
+}
+@media (max-width: 900px) {
+  .making-intro { grid-template-columns: 1fr; }
+  .making-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .hero--image { min-height: 0; padding: clamp(116px, 30vw, 180px) 16px 0; }
+  .hero--image h1 { font-size: clamp(36px, 10.4vw, 64px); line-height: 1.12; }
+  .hero-media { width: calc(100% - 8px); margin-top: 44px; }
+  .hero-media img { aspect-ratio: 4 / 3; }
+  .hero-media figcaption { flex-direction: column; gap: 2px; font-size: 12px; }
+  .hero--image + .selected-work { padding-top: 72px; }
+  .project-facts { font-size: 13px; margin-bottom: 20px; }
+  .making { padding-bottom: 72px; }
+  .making-intro { margin-bottom: 28px; }
+  .making-intro > p { font-size: 16px; }
+  .making-grid { gap: 20px 12px; }
+  .making-tile--sketch .making-image img { padding: 10px; }
+  .making-tile figcaption { font-size: 12px; }
+  .work-group-heading { margin-top: 72px; padding-top: 36px; }
+  .work-group-heading p { font-size: 16px; }
+  .placeholder-box { min-height: 0; padding: 22px; }
+  .placeholder-title { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
