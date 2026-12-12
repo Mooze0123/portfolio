@@ -340,8 +340,9 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .hero-media > a:hover img { transform: scale(1.015); }
 .hero-media figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: #686863; font-size: 13px; line-height: 1.5; }
 .hero--image + .selected-work { padding-top: 112px; }
-.project-facts { display: flex; flex-wrap: wrap; gap: 6px 0; margin: -4px 0 24px; padding: 0; list-style: none; color: #686863; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; }
-.project-facts li:not(:last-child)::after { margin: 0 10px; color: #b4b4ae; content: '·'; }
+.project-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 580px; margin: 0 0 28px; padding: 16px 0; border-block: 1px solid var(--line); }
+.project-meta dt { margin-bottom: 4px; color: #686863; font-size: 13px; line-height: 1.5; }
+.project-meta dd { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: -.02em; }
 
 /* Sketches and making grid */
 .making { padding: 0 0 112px; }
@@ -349,10 +350,11 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .making-intro > p { max-width: 560px; color: var(--muted); font-size: 18px; line-height: 1.55; letter-spacing: -.02em; }
 .making-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; }
 .making-tile { display: block; min-width: 0; }
-.project-image--white { border: 1px solid var(--line); background: #fff; }
+.project-image--white { background: #f0f0ee; }
+.project-image--white img { mix-blend-mode: multiply; }
 .making-image { overflow: hidden; aspect-ratio: 1; border-radius: 12px; background: #f0f0ee; }
 .making-image img { height: 100%; object-fit: cover; transition: transform .5s ease; }
-.making-tile--sketch .making-image { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.making-tile--sketch .making-image img { mix-blend-mode: multiply; }
 .making-tile--sketch .making-image img { padding: 18px; object-fit: contain; }
 .making-tile:hover img { transform: scale(1.03); }
 .making-tile figcaption { margin-top: 10px; color: #686863; font-size: 13px; line-height: 1.5; transition: color .18s; }
@@ -360,8 +362,20 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 
 /* About: Hydrofic link and tools */
 .about-fact .text-link { display: inline-block; margin-top: 16px; }
-.tool-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
-.tool-list li { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.3; }
+.about:has(.toolkit) { row-gap: 20px; }
+.toolkit { grid-column: 1 / -1; padding: 48px 0 48px; border-top: 1px solid var(--line); }
+.toolkit h3 { margin-bottom: 32px; font-size: 30px; font-weight: 500; line-height: 1.15; letter-spacing: -.055em; }
+.toolkit-groups { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.toolkit-group { padding: 28px; border: 1px solid var(--line); border-radius: 12px; }
+.toolkit-label { margin-bottom: 24px; color: #686863; font-size: 13px; line-height: 1.5; }
+.tool-grid { display: grid; gap: 20px 24px; padding: 0; list-style: none; }
+.toolkit-group--software .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; }
+.tool-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #f5f4f0; }
+.tool-icon svg { width: 22px; height: 22px; }
+.tool-text { display: grid; gap: 2px; min-width: 0; }
+.tool-name { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.03em; }
+.tool-use { color: #686863; font-size: 14px; line-height: 1.4; letter-spacing: -.01em; }
 
 /* Project overview groups */
 .work-group-heading { margin: 104px 0 40px; padding-top: 48px; border-top: 1px solid var(--line); }
@@ -535,6 +549,8 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 @media (max-width: 900px) {
   .making-intro { grid-template-columns: 1fr; }
   .making-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolkit-groups { grid-template-columns: 1fr; }
+  .toolkit-group:not(.toolkit-group--software) .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
   .hero--image { min-height: 0; padding: clamp(116px, 30vw, 180px) 16px 0; }
@@ -543,7 +559,6 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .hero-media img { aspect-ratio: 4 / 3; }
   .hero-media figcaption { flex-direction: column; gap: 2px; font-size: 12px; }
   .hero--image + .selected-work { padding-top: 72px; }
-  .project-facts { font-size: 13px; margin-bottom: 20px; }
   .making { padding-bottom: 72px; }
   .making-intro { margin-bottom: 28px; }
   .making-intro > p { font-size: 16px; }
@@ -554,6 +569,13 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .work-group-heading p { font-size: 16px; }
   .placeholder-box { min-height: 0; padding: 22px; }
   .placeholder-title { font-size: 19px; }
+  .project-meta { gap: 16px; margin-bottom: 24px; }
+  .project-meta dd { font-size: 14px; }
+  .toolkit { padding: 36px 0 40px; }
+  .toolkit h3 { margin-bottom: 24px; font-size: 26px; }
+  .toolkit-group { padding: 24px; }
+  .toolkit-label { margin-bottom: 20px; }
+  .toolkit-group--software .tool-grid, .toolkit-group:not(.toolkit-group--software) .tool-grid { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

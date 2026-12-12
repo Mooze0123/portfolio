@@ -139,7 +139,7 @@ test('every HTML page includes exactly one shared integration, and every case st
   assert.equal(htmlPages.length, 10);
   for (const path of htmlPages) {
     const html = await readFile(path, 'utf8');
-    const scripts = [...html.matchAll(/<script src="([^"]*analytics\.js)" defer><\/script>/g)];
+    const scripts = [...html.matchAll(/<script src="([^"]*analytics\.js)(?:\?v=[\w.-]+)?" defer><\/script>/g)];
     assert.equal(scripts.length, 1, path);
     assert.equal(resolve(dirname(path), scripts[0][1]), resolve(root, 'analytics.js'), path);
     assert.equal(html.includes('googletagmanager.com'), false, path);
