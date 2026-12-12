@@ -306,7 +306,8 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .db-stage figcaption { display: grid; gap: 16px; margin-top: 0; }
 .db-stage figcaption strong { color: var(--ink); font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.03em; }
 .db-stage figcaption > span { color: var(--muted); font-size: 18px; line-height: 1.6; }
-.db-diagram-link { display: block; }
+.db-diagram-link { position: relative; display: block; }
+.figure-chip { position: absolute; top: 16px; left: 16px; z-index: 1; padding: 6px 11px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
 [data-stage-switcher].is-enhanced [data-stage-panel] { animation: case-state-reveal .25s ease both; }
 @keyframes case-state-reveal { from { opacity: .3; } to { opacity: 1; } }
 .db-rating-label { margin-bottom: 24px; color: #686863; font-size: 14px; line-height: 1.5; }
@@ -576,6 +577,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .project-meta dd { font-size: 14px; }
   .case-figure--sketch .case-figure-image { padding: 44px 12px 12px; }
   .case-figure--sketch img { width: 100%; }
+  .figure-chip { top: 8px; left: 8px; padding: 4px 8px; font-size: 11px; }
   .toolkit { padding: 36px 0 40px; }
   .toolkit h3 { margin-bottom: 24px; font-size: 26px; }
   .toolkit-group { padding: 24px; }
