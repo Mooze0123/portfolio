@@ -384,6 +384,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .tool-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #f5f4f0; }
 .tool-icon svg { width: 22px; height: 22px; }
 .tool-icon img { width: 26px; height: 26px; object-fit: contain; }
+.toolkit-group--workshop .tool { grid-template-columns: minmax(0, 1fr); min-height: 44px; }
 .tool-text { display: grid; gap: 2px; min-width: 0; }
 .tool-name { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.03em; }
 .tool-use { color: #686863; font-size: 14px; line-height: 1.4; letter-spacing: -.01em; }
