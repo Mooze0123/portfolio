@@ -100,7 +100,7 @@ button:disabled { cursor: default; }
 .about-fact + .about-fact { padding-top: 48px; border-top: 1px solid var(--line); }
 .about-fact h3 { margin-bottom: 12px; font-size: 30px; font-weight: 500; line-height: 1.15; letter-spacing: -.055em; }
 .about-fact p { color: var(--muted); font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -.025em; }
-.about-image { aspect-ratio: 1; overflow: hidden; background: #b9b8b4; }
+.about-image { aspect-ratio: 1; overflow: hidden; border-radius: 12px; background: #b9b8b4; }
 .about-image img { height: 100%; object-fit: cover; }
 .contact { background: var(--ink); color: #fff; }
 .contact-main { padding: 124px 32px 64px; text-align: center; }
